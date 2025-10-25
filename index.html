@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Game Solver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Set Game Solver</h1>
+        
+        <div class="upload-area">
+            <p>Upload image or take photo</p>
+            <input type="file" id="imageInput" accept="image/*">
+            <button id="cameraBtn">Take Photo</button>
+            <button id="analyzeBtn" disabled>Analyze</button>
+        </div>
+        
+        <!-- Camera modal -->
+        <div id="cameraModal" style="display: none;">
+            <div class="camera-container">
+                <div class="camera-header">
+                    <h3>Take Photo</h3>
+                    <button id="closeCamera" class="close-btn">&times;</button>
+                </div>
+                <video id="video" autoplay></video>
+                <div class="camera-controls">
+                    <button id="captureBtn">Capture</button>
+                    <button id="cancelCamera">Cancel</button>
+                </div>
+                <canvas id="canvas" style="display: none;"></canvas>
+            </div>
+        </div>
+        
+        <!-- Results display area -->
+        <div id="results" style="display: none;">
+            <div class="results-header">
+                <h3 id="resultsTitle">Analysis Results</h3>
+                <button id="closeResults" class="close-btn">&times;</button>
+            </div>
+            <div id="resultsContent"></div>
+        </div>
+        
+        <!-- Hint system -->
+        <div id="hints" style="display: none;">
+            <div class="hints-header">
+                <h3>Hint</h3>
+                <button id="closeHints" class="close-btn">&times;</button>
+            </div>
+            <div id="hintsContent"></div>
+            <button id="nextHint" class="btn btn-warning" style="display: none;">Next Hint</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
